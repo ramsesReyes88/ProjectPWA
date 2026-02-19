@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PWA Pokémon</title>
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#111827" />
+</head>
+<body>
+  <header class="top">
+    <h1>PWA Pokémon</h1>
+    <p>Busca un Pokémon por nombre o número. Funciona offline (básico).</p>
+  </header>
+
+  <main class="wrap">
+    <form id="searchForm" class="card">
+      <label for="query">Pokémon</label>
+      <div class="row">
+        <input id="query" name="query" placeholder="Ej: pikachu o 25" autocomplete="off" />
+        <button type="submit">Buscar</button>
+      </div>
+      <small class="hint">Tip: prueba “ditto”, “pikachu”, “1”, “25”.</small>
+    </form>
+
+    <section id="result" class="card hidden"></section>
+    <section id="status" class="status"></section>
+  </main>
+
+  <script src="./app.js"></script>
+
+  <script>
+    // Registro del Service Worker
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js");
+      });
+    }
+  </script>
+</body>
+</html>
